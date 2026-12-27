@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Для Тины от девочек из Арес</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Delicate Editorial Fonts: Cormorant Garamond & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#FBF9F6',
+            pine: {
+              DEFAULT: '#1B3B2B',
+              light: '#244C38',
+              soft: '#EEF3F0',
+            },
+            burgundy: {
+              DEFAULT: '#7A2326',
+              light: '#8E2A2E',
+              soft: '#F7ECEC',
+            },
+            borderline: '#E6E0D6',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+      background-color: #FBF9F6;
+    }
+    body {
+      background-color: #FBF9F6;
+      color: #1B3B2B;
+      font-family: 'Inter', system-ui, sans-serif;
+      font-weight: 300;
+      margin: 0;
+      overflow-x: hidden;
+    }
+
+    /* Subtle festive garland animation */
+    @keyframes gentleSway {
+      0%, 100% { transform: rotate(-1.5deg); }
+      50% { transform: rotate(1.5deg); }
+    }
+    .garland-bulb {
+      transform-origin: top center;
+      animation: gentleSway 5s ease-in-out infinite;
+    }
+    .garland-bulb:nth-child(2n) { animation-delay: -1.8s; animation-duration: 6s; }
+    .garland-bulb:nth-child(3n) { animation-delay: -3.1s; animation-duration: 5.5s; }
+
+    /* Static Crossword Cells */
+    .cw-grid-wrapper {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 6px;
+    }
+    .cw-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 8px;
+      min-width: max-content;
+    }
+    .cw-num {
+      width: 22px;
+      flex-shrink: 0;
+      text-align: right;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 1.15rem;
+      color: #7A2326;
+      margin-right: 4px;
+      user-select: none;
+    }
+    .cw-cell {
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+      text-align: center;
+      text-transform: uppercase;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.35rem;
+      font-weight: 400;
+      color: #1B3B2B;
+      background-color: #FFFFFF;
+      border: 1.5px solid #C9C1B4;
+      border-radius: 6px;
+      padding: 0;
+      margin: 0;
+      outline: none;
+      transition: all 0.2s ease;
+    }
+    @media (min-width: 640px) {
+      .cw-cell {
+        width: 44px;
+        height: 44px;
+        font-size: 1.55rem;
+      }
+      .cw-row {
+        gap: 8px;
+        margin-bottom: 10px;
+      }
+    }
+    .cw-cell:focus {
+      border-color: #1B3B2B;
+      box-shadow: 0 0 0 3px rgba(27, 59, 43, 0.12);
+    }
+    /* Highlighted vertical key column: Т - И - Н - А */
+    .cw-cell.key-col {
+      background-color: #F7ECEC;
+      border-color: #7A2326;
+      color: #7A2326;
+    }
+    .cw-cell.key-col:focus {
+      box-shadow: 0 0 0 3px rgba(122, 35, 38, 0.16);
+    }
+    .cw-cell.is-correct {
+      background-color: #1B3B2B;
+      border-color: #1B3B2B;
+      color: #FFFFFF;
+    }
+    .cw-cell.key-col.is-correct {
+      background-color: #7A2326;
+      border-color: #7A2326;
+      color: #FFFFFF;
+    }
+    .cw-cell.is-wrong {
+      background-color: #FDF2F2;
+      border-color: #B91C1C;
+      color: #991B1B;
+    }
+  </style>
+</head>
+<body class="bg-ivory text-pine antialiased selection:bg-burgundy/15 selection:text-burgundy">
+
+  <!-- Top Garland & Responsive Navigation -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-borderline">
+    <!-- Minimalist thin-line garland -->
+    <div class="w-full overflow-hidden">
+      <svg class="w-full h-6 block" viewBox="0 0 1200 28" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,4 Q150,20 300,6 T600,8 T900,6 T1200,4" fill="none" stroke="#1B3B2B" stroke-width="0.9" stroke-opacity="0.45" />
+        <g class="garland-bulb">
+          <line x1="90" y1="11" x2="90" y2="16" stroke="#1B3B2B" stroke-width="0.8" />
+          <circle cx="90" cy="19" r="3" fill="#7A2326" />
+        </g>
+        <g class="garland-bulb">
+          <line x1="220" y1="11" x2="220" y2="17" stroke="#1B3B2B" stroke-width="0.8" />
+          <circle cx="220" cy="20" r="2.7" fill="#1B3B2B" />
+        </g>
+        <g class="garland-bulb">
+          <line x1="360" y1="7" x2="360" y2="14" stroke="#1B3B2B" stroke-width="0.8" />
+          <circle cx="360" cy="17" r="3" fill="#7A2326" />
+        </g>
+        <g class="garland-bulb">
+          <line x1="510" y1="12" x2="510" y2="18" stroke="#1B3B2B" stroke-width="0.8" />
+          <circle cx="510" cy="21" r="2.7" fill="#1B3B2B" />
+        </g>
+        <g class="garland-bulb">
+          <line x1="650" y1="8" x2="650" y2="15" stroke="#1B3B2B" stroke-width="0.8" />
+          <circle cx="650" cy="18" r="3" fill="#7A2326" />
+        </g>
+        <g class="garland-bulb">
+          <line x1="800" y1="11" x2="800" y2="17" stroke="#1B3B2B" stroke-width="0.8" />
+          <circle cx="800" cy="20" r="2.7" fill="#1B3B2B" />
+        </g>
+        <g class="garland-bulb">
+          <line x1="960" y1="7" x2="960" y2="14" stroke="#1B3B2B" stroke-width="0.8" />
+          <circle cx="960" cy="17" r="3" fill="#7A2326" />
+        </g>
+        <g class="garland-bulb">
+          <line x1="1110" y1="10" x2="1110" y2="16" stroke="#1B3B2B" stroke-width="0.8" />
+          <circle cx="1110" cy="19" r="2.7" fill="#1B3B2B" />
+        </g>
+      </svg>
+    </div>
+
+    <!-- Clean Navigation Bar with generous spacing on mobile -->
+    <nav class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
+      <a href="#top" class="font-serif italic text-2xl text-burgundy tracking-normal leading-none">
+        Арес
+      </a>
+      <div class="flex flex-wrap items-center gap-4 sm:gap-7 text-[11px] sm:text-xs tracking-[0.16em] uppercase text-pine/85">
+        <a href="#crossword" class="hover:text-burgundy transition-colors whitespace-nowrap">Кроссворд</a>
+        <a href="#memories" class="hover:text-burgundy transition-colors whitespace-nowrap">Воспоминания</a>
+        <a href="#safe" class="hover:text-burgundy transition-colors whitespace-nowrap">Сейф</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top" class="max-w-5xl mx-auto px-4 sm:px-6 pb-20">
+
+    <!-- Hero Title -->
+    <section class="pt-14 pb-14 sm:pt-20 sm:pb-20 text-center border-b border-borderline">
+      <p class="text-[11px] tracking-[0.26em] uppercase text-burgundy mb-4">
+        Декабрь 2026
+      </p>
+      <h1 class="font-serif font-light text-4xl sm:text-6xl leading-[1.1] text-pine mb-5">
+        Для Тины <span class="italic text-burgundy">от девочек из Арес</span>
+      </h1>
+      <p class="font-serif italic text-xl sm:text-2xl text-pine/80 mb-7">
+        С Новым 2027 годом
+      </p>
+      <div class="w-12 h-px bg-burgundy/40 mx-auto mb-7"></div>
+      <p class="max-w-xl mx-auto text-sm sm:text-[15px] leading-relaxed text-pine/80 font-light">
+        Мы собрали эту тёплую новогоднюю страницу специально для тебя — с простым зимним кроссвордом,
+        нашими любимыми воспоминаниями и личным сейфом для письма в следующий декабрь.
+      </p>
+    </section>
+
+    <!-- BLOCK 1: Static Interactive Crossword -->
+    <section id="crossword" class="py-14 sm:py-20 border-b border-borderline">
+      <div class="text-center max-w-xl mx-auto mb-10">
+        <p class="text-[11px] tracking-[0.22em] uppercase text-burgundy mb-2">Кроссворд</p>
+        <h2 class="font-serif font-light text-3xl sm:text-4xl text-pine mb-3">
+          Новогоднее слово
+        </h2>
+        <p class="text-sm text-pine/75 font-light">
+          Кликай по клеткам и вписывай буквы прямо сюда — по вертикали в выделенном столбце соберётся слово <span class="text-burgundy font-normal">ТИНА</span>.
+        </p>
+      </div>
+
+      <div class="bg-white border border-borderline rounded-2xl p-5 sm:p-9 shadow-[0_6px_28px_rgba(27,59,43,0.04)]">
+        <!-- Crossword Grid written directly in static HTML -->
+        <div class="cw-grid-wrapper flex justify-start sm:justify-center mb-8" aria-label="Сетка кроссворда">
+          <div id="crossword-grid">
+            <!-- Row 1: УТРО (key col 2 = Т) -->
+            <div class="cw-row">
+              <span class="cw-num">1.</span>
+              <input class="cw-cell" type="text" maxlength="1" autocomplete="off" data-row="0" data-col="0" data-answer="У" aria-label="Строка 1, буква 1" />
+              <input class="cw-cell key-col" type="text" maxlength="1" autocomplete="off" data-row="0" data-col="1" data-answer="Т" aria-label="Строка 1, буква 2 (ключевая)" />
+              <input class="cw-cell" type="text" maxlength="1" autocomplete="off" data-row="0" data-col="2" data-answer="Р" aria-label="Строка 1, буква 3" />
+              <input class="cw-cell" type="text" maxlength="1" autocomplete="off" data-row="0" data-col="3" data-answer="О" aria-label="Строка 1, буква 4" />
+            </div>
+
+            <!-- Row 2: ЗИМА (key col 2 = И) -->
+            <div class="cw-row">
+              <span class="cw-num">2.</span>
+              <input class="cw-cell" type="text" maxlength="1" autocomplete="off" data-row="1" data-col="0" data-answer="З" aria-label="Строка 2, буква 1" />
+              <input class="cw-cell key-col" type="text" maxlength="1" autocomplete="off" data-row="1" data-col="1" data-answer="И" aria-label="Строка 2, буква 2 (ключевая)" />
+              <input class="cw-cell" type="text" maxlength="1" autocomplete="off" data-row="1" data-col="2" data-answer="М" aria-label="Строка 2, буква 3" />
+              <input class="cw-cell" type="text" maxlength="1" autocomplete="off" data-row="1" data-col="3" data-answer="А" aria-label="Строка 2, буква 4" />
+            </div>
+
+            <!-- Row 3: СНЕГ (key col 2 = Н) -->
+            <div class="cw-row">
+              <span class="cw-num">3.</span>
+              <input class="cw-cell" type="text" maxlength="1" autocomplete="off" data-row="2" data-col="0" data-answer="С" aria-label="Строка 3, буква 1" />
+              <input class="cw-cell key-col" type="text" maxlength="1" autocomplete="off" data-row="2" data-col="1" data-answer="Н" aria-label="Строка 3, буква 2 (ключевая)" />
+              <input class="cw-cell" type="text" maxlength="1" autocomplete="off" data-row="2" data-col="2" data-answer="Е" aria-label="Строка 3, буква 3" />
+              <input class="cw-cell" type="text" maxlength="1" autocomplete="off" data-row="2" data-col="3" data-answer="Г" aria-label="Строка 3, буква 4" />
+            </div>
+
+            <!-- Row 4: МАНДАРИН (key col 2 = А) -->
+            <div class="cw-row">
+              <span class="cw-num">4.</span>
+              <input class="cw-cell" type="text" maxlength="1" autocomplete="off" data-row="3" data-col="0" data-answer="М" aria-label="Строка 4, буква 1" />
+              <input class="cw-cell key-col" type="text" maxlength="1" autocomplete="off" data-row="3" data-col="1" data-answer="А" aria-label="Строка 4, буква 2 (ключевая)" />
+              <input class="cw-cell" type="text" maxlength="1" autocomplete="off" data-row="3" data-col="2" data-answer="Н" aria-label="Строка 4, буква 3" />
+              <input class="cw-cell" type="text" maxlength="1" autocomplete="off" data-row="3" data-col="3" data-answer="Д" aria-label="Строка 4, буква 4" />
+              <input class="cw-cell" type="text" maxlength="1" autocomplete="off" data-row="3" data-col="4" data-answer="А" aria-label="Строка 4, буква 5" />
+              <input class="cw-cell" type="text" maxlength="1" autocomplete="off" data-row="3" data-col="5" data-answer="Р" aria-label="Строка 4, буква 6" />
+              <input class="cw-cell" type="text" maxlength="1" autocomplete="off" data-row="3" data-col="6" data-answer="И" aria-label="Строка 4, буква 7" />
+              <input class="cw-cell" type="text" maxlength="1" autocomplete="off" data-row="3" data-col="7" data-answer="Н" aria-label="Строка 4, буква 8" />
+            </div>
+          </div>
+        </div>
+
+        <p class="text-[11px] text-center text-burgundy tracking-[0.14em] uppercase mb-7 flex items-center justify-center gap-2">
+          <span class="inline-block w-3 h-3 rounded-sm bg-burgundy-soft border border-burgundy"></span>
+          Выделенный вертикальный столбец — слово ТИНА
+        </p>
+
+        <!-- Clues under grid -->
+        <div class="max-w-xl mx-auto border-t border-borderline pt-6">
+          <ol class="space-y-3 text-sm text-pine/85 font-light mb-7">
+            <li class="flex gap-3">
+              <span class="font-serif italic text-lg text-burgundy leading-none">1.</span>
+              <span>Время, когда 1 января все только просыпаются <span class="text-pine/50 text-xs">(4 буквы)</span></span>
+            </li>
+            <li class="flex gap-3">
+              <span class="font-serif italic text-lg text-burgundy leading-none">2.</span>
+              <span>Время года, которое дарит нам этот праздник <span class="text-pine/50 text-xs">(4 буквы)</span></span>
+            </li>
+            <li class="flex gap-3">
+              <span class="font-serif italic text-lg text-burgundy leading-none">3.</span>
+              <span>Белые хлопья с неба, без которых не то настроение <span class="text-pine/50 text-xs">(4 буквы)</span></span>
+            </li>
+            <li class="flex gap-3">
+              <span class="font-serif italic text-lg text-burgundy leading-none">4.</span>
+              <span>Главный цитрусовый запах Нового года <span class="text-pine/50 text-xs">(8 букв)</span></span>
+            </li>
+          </ol>
+
+          <div class="flex flex-wrap items-center justify-center gap-3">
+            <button
+              id="cw-check-btn"
+              type="button"
+              class="px-6 py-2.5 rounded-full bg-pine text-white text-xs tracking-[0.16em] uppercase hover:bg-pine-light transition-colors"
+            >
+              Проверить ответы
+            </button>
+            <button
+              id="cw-clear-btn"
+              type="button"
+              class="px-6 py-2.5 rounded-full border border-borderline text-pine/80 text-xs tracking-[0.16em] uppercase hover:border-burgundy hover:text-burgundy transition-colors"
+            >
+              Очистить
+            </button>
+          </div>
+
+          <div
+            id="cw-feedback"
+            class="hidden mt-5 rounded-xl border border-burgundy/25 bg-burgundy-soft px-4 py-3 text-center text-sm text-burgundy font-light"
+            role="status"
+          ></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOCK 2: All 15 Memories in Static HTML (no filters, no badges) -->
+    <section id="memories" class="py-14 sm:py-20 border-b border-borderline">
+      <div class="text-center max-w-xl mx-auto mb-12">
+        <p class="text-[11px] tracking-[0.22em] uppercase text-burgundy mb-2">15 голосов «Арес»</p>
+        <h2 class="font-serif font-light text-3xl sm:text-4xl text-pine">
+          Воспоминания
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+        <!-- 01. Laura -->
+        <article class="bg-white border border-borderline rounded-2xl p-6 sm:p-7 flex flex-col justify-between shadow-[0_4px_20px_rgba(27,59,43,0.03)]">
+          <div>
+            <div class="mb-4 pb-3 border-b border-borderline/70">
+              <span class="font-serif italic text-xl text-burgundy">01</span>
+            </div>
+            <p class="text-sm leading-[1.7] text-pine/90 font-light">Самым теплым воспоминанием для меня будет наша встреча. Как ты побежала ко мне, как долго не могла поверить, что я настоящая. Для меня очень ценно, что ты бросила все свои дела и провела эти дни со мной. Мне безумно понравился твой подарок, по сей день все эти вещи я всегда с собой ношу. У нас не так много фотографий, но зато воспоминаний на всю жизнь. Мне было приятно, когда ты провела со мной до 7 утра в клубе, хотя ты не любишь такие места и громкую музыку. В эти дни я еще раз поняла, что сделала самый верный выбор, что выбрала тебя в качестве моей лучшей подруги. Я и поверить не могла, что мы реально встретимся спустя такое количество времени. Я тебя безумно люблю, пупс. Пускай следующий год станет годом наших совместных путешествий</p>
+          </div>
+          <div class="mt-6 pt-3 flex items-center justify-between">
+            <span class="w-6 h-px bg-borderline"></span>
+            <span class="font-serif italic text-lg text-pine">— Laura</span>
+          </div>
+        </article>
+
+        <!-- 02. Катя dB -->
+        <article class="bg-white border border-borderline rounded-2xl p-6 sm:p-7 flex flex-col justify-between shadow-[0_4px_20px_rgba(27,59,43,0.03)]">
+          <div>
+            <div class="mb-4 pb-3 border-b border-borderline/70">
+              <span class="font-serif italic text-xl text-burgundy">02</span>
+            </div>
+            <p class="text-sm leading-[1.7] text-pine/90 font-light">Когда Тина начала проводить в арес вопросы, актив был ну просто уебищным, и резко вижу вопрос «поцеловать бывшую или упасть с лестницы» , и с того момента я поняла, шо Тина и бывшие - это неразлучные вещи</p>
+          </div>
+          <div class="mt-6 pt-3 flex items-center justify-between">
+            <span class="w-6 h-px bg-borderline"></span>
+            <span class="font-serif italic text-lg text-pine">— Катя dB</span>
+          </div>
+        </article>
+
+        <!-- 03. Daisy -->
+        <article class="bg-white border border-borderline rounded-2xl p-6 sm:p-7 flex flex-col justify-between shadow-[0_4px_20px_rgba(27,59,43,0.03)]">
+          <div>
+            <div class="mb-4 pb-3 border-b border-borderline/70">
+              <span class="font-serif italic text-xl text-burgundy">03</span>
+            </div>
+            <p class="text-sm leading-[1.7] text-pine/90 font-light">Из прикольного помню ночной разговор, где мы делились детскими историями. Тина рассказала нам о том, что когда она пасла коров, те начали бежать за ней, а она крича бежала по горам от этих коров. Одна из них хвостом еще ей по лицу дала. Потом мы даже стикер сделали</p>
+          </div>
+          <div class="mt-6 pt-3 flex items-center justify-between">
+            <span class="w-6 h-px bg-borderline"></span>
+            <span class="font-serif italic text-lg text-pine">— Daisy</span>
+          </div>
+        </article>
+
+        <!-- 04. Леша -->
+        <article class="bg-white border border-borderline rounded-2xl p-6 sm:p-7 flex flex-col justify-between shadow-[0_4px_20px_rgba(27,59,43,0.03)]">
+          <div>
+            <div class="mb-4 pb-3 border-b border-borderline/70">
+              <span class="font-serif italic text-xl text-burgundy">04</span>
+            </div>
+            <p class="text-sm leading-[1.7] text-pine/90 font-light">На первом моем наборе тина думала что я сносер и не хотела меня принимать</p>
+          </div>
+          <div class="mt-6 pt-3 flex items-center justify-between">
+            <span class="w-6 h-px bg-borderline"></span>
+            <span class="font-serif italic text-lg text-pine">— Леша</span>
+          </div>
+        </article>
+
+        <!-- 05. Ксюша (к17с) -->
+        <article class="bg-white border border-borderline rounded-2xl p-6 sm:p-7 flex flex-col justify-between shadow-[0_4px_20px_rgba(27,59,43,0.03)]">
+          <div>
+            <div class="mb-4 pb-3 border-b border-borderline/70">
+              <span class="font-serif italic text-xl text-burgundy">05</span>
+            </div>
+            <p class="text-sm leading-[1.7] text-pine/90 font-light">Мое воспоминание с тиной это наверное когда я два года настраивалась пойти на набор в арес решила упомянуть об этом в комментариях о наборе и она долго мне угрожала что не примет меня и разве что забанит на первой же чистке</p>
+          </div>
+          <div class="mt-6 pt-3 flex items-center justify-between">
+            <span class="w-6 h-px bg-borderline"></span>
+            <span class="font-serif italic text-lg text-pine">— Ксюша (к17с)</span>
+          </div>
+        </article>
+
+        <!-- 06. Lera -->
+        <article class="bg-white border border-borderline rounded-2xl p-6 sm:p-7 flex flex-col justify-between shadow-[0_4px_20px_rgba(27,59,43,0.03)]">
+          <div>
+            <div class="mb-4 pb-3 border-b border-borderline/70">
+              <span class="font-serif italic text-xl text-burgundy">06</span>
+            </div>
+            <p class="text-sm leading-[1.7] text-pine/90 font-light">У меня прям ебанутые воспоминания с Тиной,когда мы смотрели сериал «Сотня» в рейве. Я сидела в ахуе от каждого нового события,а она лишь устраивала пытки моего интереса и нервной системы</p>
+          </div>
+          <div class="mt-6 pt-3 flex items-center justify-between">
+            <span class="w-6 h-px bg-borderline"></span>
+            <span class="font-serif italic text-lg text-pine">— Lera</span>
+          </div>
+        </article>
+
+        <!-- 07. razi -->
+        <article class="bg-white border border-borderline rounded-2xl p-6 sm:p-7 flex flex-col justify-between shadow-[0_4px_20px_rgba(27,59,43,0.03)]">
+          <div>
+            <div class="mb-4 pb-3 border-b border-borderline/70">
+              <span class="font-serif italic text-xl text-burgundy">07</span>
+            </div>
+            <p class="text-sm leading-[1.7] text-pine/90 font-light">из воспоминаний о тине,я больше всего запомнила как в один прекрасный вечер под предлогом скуки мы нашли бот для ролки и тина начала ролить с наруто.кидала в чат скрины с вопросами как дальше ебаться с ним,а я с этого угарала</p>
+          </div>
+          <div class="mt-6 pt-3 flex items-center justify-between">
+            <span class="w-6 h-px bg-borderline"></span>
+            <span class="font-serif italic text-lg text-pine">— razi</span>
+          </div>
+        </article>
+
+        <!-- 08. Schuma -->
+        <article class="bg-white border border-borderline rounded-2xl p-6 sm:p-7 flex flex-col justify-between shadow-[0_4px_20px_rgba(27,59,43,0.03)]">
+          <div>
+            <div class="mb-4 pb-3 border-b border-borderline/70">
+              <span class="font-serif italic text-xl text-burgundy">08</span>
+            </div>
+            <p class="text-sm leading-[1.7] text-pine/90 font-light">Помню как первый раз зашла в резерв и обосралась тины,потому что она ощущалась как человек,который в случае чего снесет мне ебало и вместе с ним все остальное,но оказалось шо она очень крутая 🥺</p>
+          </div>
+          <div class="mt-6 pt-3 flex items-center justify-between">
+            <span class="w-6 h-px bg-borderline"></span>
+            <span class="font-serif italic text-lg text-pine">— Schuma</span>
+          </div>
+        </article>
+
+        <!-- 09. Шия -->
+        <article class="bg-white border border-borderline rounded-2xl p-6 sm:p-7 flex flex-col justify-between shadow-[0_4px_20px_rgba(27,59,43,0.03)]">
+          <div>
+            <div class="mb-4 pb-3 border-b border-borderline/70">
+              <span class="font-serif italic text-xl text-burgundy">09</span>
+            </div>
+            <p class="text-sm leading-[1.7] text-pine/90 font-light">На самом деле мне всегда больше запоминались игры: мафия, крокодил и другие. Помню как Тина постоянно была мирной и её сразу же выносили, или же как она была Доном и её сразу раскрывали. Было смешно наблюдать за тем, насколько быстро её раскрывали, и что она уже не удивлялась этому</p>
+          </div>
+          <div class="mt-6 pt-3 flex items-center justify-between">
+            <span class="w-6 h-px bg-borderline"></span>
+            <span class="font-serif italic text-lg text-pine">— Шия</span>
+          </div>
+        </article>
+
+        <!-- 10. Ксюша Зетман -->
+        <article class="bg-white border border-borderline rounded-2xl p-6 sm:p-7 flex flex-col justify-between shadow-[0_4px_20px_rgba(27,59,43,0.03)]">
+          <div>
+            <div class="mb-4 pb-3 border-b border-borderline/70">
+              <span class="font-serif italic text-xl text-burgundy">10</span>
+            </div>
+            <p class="text-sm leading-[1.7] text-pine/90 font-light">Запомнился очень сильно момент, 12 июля, когда мы до 4 утра почти не спали и ржали с каваи тянок с девочками а потом пришла тина и разьебала мя в щепки со своим охае даттебае. Я тогда чуть от смеха не сдохла и не обоссалась. А еще помню ее анекдот при инвалида типо живая недвижимость….я сдох</p>
+          </div>
+          <div class="mt-6 pt-3 flex items-center justify-between">
+            <span class="w-6 h-px bg-borderline"></span>
+            <span class="font-serif italic text-lg text-pine">— Ксюша Зетман</span>
+          </div>
+        </article>
+
+        <!-- 11. Лесли -->
+        <article class="bg-white border border-borderline rounded-2xl p-6 sm:p-7 flex flex-col justify-between shadow-[0_4px_20px_rgba(27,59,43,0.03)]">
+          <div>
+            <div class="mb-4 pb-3 border-b border-borderline/70">
+              <span class="font-serif italic text-xl text-burgundy">11</span>
+            </div>
+            <p class="text-sm leading-[1.7] text-pine/90 font-light">Моё любимое воспоминание с Тиной, это когда мы с Аресом смотрели футбол и болели за любимчиков. Она делала ставки м все просрала. В тот момент она шутила, что закроет семью, если Англия проиграет. В итоге, когда это случилось, она меня забанила</p>
+          </div>
+          <div class="mt-6 pt-3 flex items-center justify-between">
+            <span class="w-6 h-px bg-borderline"></span>
+            <span class="font-serif italic text-lg text-pine">— Лесли</span>
+          </div>
+        </article>
+
+        <!-- 12. Дианa -->
+        <article class="bg-white border border-borderline rounded-2xl p-6 sm:p-7 flex flex-col justify-between shadow-[0_4px_20px_rgba(27,59,43,0.03)]">
+          <div>
+            <div class="mb-4 pb-3 border-b border-borderline/70">
+              <span class="font-serif italic text-xl text-burgundy">12</span>
+            </div>
+            <p class="text-sm leading-[1.7] text-pine/90 font-light">Моё самое яркое воспоминание, которым первым приходит в голову это общение в комм ещё до моего вступления в арес. Когда я участвовала в интерактивах и мы постоянно угорали в комм или я очень восхищалась работами твоими и оформлениями ассоциаций</p>
+          </div>
+          <div class="mt-6 pt-3 flex items-center justify-between">
+            <span class="w-6 h-px bg-borderline"></span>
+            <span class="font-serif italic text-lg text-pine">— Дианa</span>
+          </div>
+        </article>
+
+        <!-- 13. Кай -->
+        <article class="bg-white border border-borderline rounded-2xl p-6 sm:p-7 flex flex-col justify-between shadow-[0_4px_20px_rgba(27,59,43,0.03)]">
+          <div>
+            <div class="mb-4 pb-3 border-b border-borderline/70">
+              <span class="font-serif italic text-xl text-burgundy">13</span>
+            </div>
+            <p class="text-sm leading-[1.7] text-pine/90 font-light">Тина в большинстве запомнилась как очень талантливый и креативный человек из-за интерактивов, так как это были наши первые контакты в целом. Мне нравится сидеть с ней ночами в гч и обсуюдать всякое, вспоминать сплетни, говорить про сериалы во время просмотров, играть в сломанный телефон, да и просто ебланить, она приятный человек в общении с золотыми руками</p>
+          </div>
+          <div class="mt-6 pt-3 flex items-center justify-between">
+            <span class="w-6 h-px bg-borderline"></span>
+            <span class="font-serif italic text-lg text-pine">— Кай</span>
+          </div>
+        </article>
+
+        <!-- 14. Джоанна -->
+        <article class="bg-white border border-borderline rounded-2xl p-6 sm:p-7 flex flex-col justify-between shadow-[0_4px_20px_rgba(27,59,43,0.03)]">
+          <div>
+            <div class="mb-4 pb-3 border-b border-borderline/70">
+              <span class="font-serif italic text-xl text-burgundy">14</span>
+            </div>
+            <p class="text-sm leading-[1.7] text-pine/90 font-light">С теплотой вспоминаю тот вечер, когда мы вместе с арес решили вместе посмотреть фильм. Тогда это был первый раз когда я с вами пошла, поэтому он мне по особенному запомнился. Его предложила ты и он был очень поучительным и интересным и время от времени вспоминаю его. Было очень приятно разделить этот момент именно в такой компании. Тина, с тобой всегда интересно проводить время, и я искренне ценю такие моменты</p>
+          </div>
+          <div class="mt-6 pt-3 flex items-center justify-between">
+            <span class="w-6 h-px bg-borderline"></span>
+            <span class="font-serif italic text-lg text-pine">— Джоанна</span>
+          </div>
+        </article>
+
+        <!-- 15. Мэйли -->
+        <article class="bg-white border border-borderline rounded-2xl p-6 sm:p-7 flex flex-col justify-between shadow-[0_4px_20px_rgba(27,59,43,0.03)] md:col-span-2">
+          <div>
+            <div class="mb-4 pb-3 border-b border-borderline/70">
+              <span class="font-serif italic text-xl text-burgundy">15</span>
+            </div>
+            <p class="text-sm leading-[1.7] text-pine/90 font-light">Одно из самых приятных воспоминаний с Тиной связано с парными. Когда у моей партнёрши возникли сложности, и я делала ассоциацию для всех. Я жутко торопилась и делала всё на скорую руку, а Тина не торопила. Я сильно переживала из-за того, что у других возможно получилось красивее, но Тина успокоила и сказала «Всё очень красиво, я люблю малину»</p>
+          </div>
+          <div class="mt-6 pt-3 flex items-center justify-between">
+            <span class="w-6 h-px bg-borderline"></span>
+            <span class="font-serif italic text-lg text-pine">— Мэйли</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- BLOCK 3: Сейф Арес: письмо в декабрь 2027 -->
+    <section id="safe" class="py-14 sm:py-20">
+      <div class="text-center max-w-xl mx-auto mb-10">
+        <p class="text-[11px] tracking-[0.22em] uppercase text-burgundy mb-2">Капсула времени</p>
+        <h2 class="font-serif font-light text-3xl sm:text-4xl text-pine mb-3">
+          Сейф Арес: письмо в декабрь 2027
+        </h2>
+        <p class="text-sm text-pine/75 font-light">
+          Напиши пару строк самой себе в конец следующего года. Письмо сохранится прямо в этом браузере.
+        </p>
+      </div>
+
+      <div class="max-w-2xl mx-auto bg-white border border-borderline rounded-2xl p-6 sm:p-9 shadow-[0_6px_28px_rgba(27,59,43,0.04)]">
+        <!-- Editor State -->
+        <div id="capsule-editor">
+          <label for="capsule-text" class="block text-xs tracking-[0.16em] uppercase text-pine/70 mb-3">
+            Моё письмо на следующую зиму
+          </label>
+          <textarea
+            id="capsule-text"
+            rows="6"
+            placeholder="Напиши здесь всё, что хочешь пожелать или напомнить себе в декабре 2027 года..."
+            class="w-full rounded-xl border border-borderline bg-ivory px-4 py-3 text-sm text-pine font-light leading-relaxed focus:outline-none focus:border-burgundy focus:bg-white transition-colors resize-y"
+          ></textarea>
+          <div class="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <span class="text-[11px] text-pine/55 font-light">
+              Сохраняется приватно в этом браузере на твоём устройстве
+            </span>
+            <button
+              id="capsule-save-btn"
+              type="button"
+              class="px-6 py-2.5 rounded-full bg-burgundy text-white text-xs tracking-[0.16em] uppercase hover:bg-burgundy-light transition-colors whitespace-nowrap"
+            >
+              Запечатать и сохранить письмо
+            </button>
+          </div>
+        </div>
+
+        <!-- Sealed State -->
+        <div id="capsule-sealed" class="hidden text-center py-4 space-y-5">
+          <div class="w-12 h-12 rounded-full bg-burgundy-soft border border-burgundy/40 text-burgundy flex items-center justify-center mx-auto">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
+            </svg>
+          </div>
+          <div>
+            <p class="font-serif italic text-2xl text-burgundy mb-1">Запечатанное письмо</p>
+            <p id="capsule-date" class="text-xs tracking-[0.14em] uppercase text-pine/60"></p>
+          </div>
+          <div
+            id="capsule-preview"
+            class="hidden text-left rounded-xl bg-ivory border border-borderline p-4 text-sm text-pine/90 font-light whitespace-pre-wrap leading-relaxed"
+          ></div>
+          <div class="flex flex-wrap justify-center gap-3 pt-1">
+            <button
+              id="capsule-toggle-btn"
+              type="button"
+              class="px-5 py-2.5 rounded-full border border-pine/30 text-pine text-xs tracking-[0.14em] uppercase hover:border-pine transition-colors"
+            >
+              Открыть сохранённое письмо
+            </button>
+            <button
+              id="capsule-edit-btn"
+              type="button"
+              class="px-5 py-2.5 rounded-full border border-borderline text-pine/75 text-xs tracking-[0.14em] uppercase hover:border-burgundy hover:text-burgundy transition-colors"
+            >
+              Изменить письмо
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="pt-10 border-t border-borderline text-center">
+      <p class="font-serif italic text-2xl text-burgundy mb-2">С Новым годом, Тина</p>
+      <p class="text-xs tracking-[0.18em] uppercase text-pine/60">
+        С теплом, девочки из Арес · Декабрь 2026
+      </p>
+    </footer>
+  </main>
+
+  <script>
+    /* =========================================================
+       Crossword Keyboard Navigation & Checking
+       ========================================================= */
+    const cwAllInputs = Array.from(document.querySelectorAll('#crossword-grid .cw-cell'));
+    const cwFeedback = document.getElementById('cw-feedback');
+
+    cwAllInputs.forEach((input, idx) => {
+      input.addEventListener('input', (e) => {
+        const clean = e.target.value.replace(/[^а-яА-ЯёЁ]/g, '').slice(-1).toUpperCase();
+        e.target.value = clean;
+        e.target.classList.remove('is-correct', 'is-wrong');
+        if (clean && idx < cwAllInputs.length - 1) {
+          cwAllInputs[idx + 1].focus();
+        }
+      });
+
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'Backspace' && !input.value && idx > 0) {
+          cwAllInputs[idx - 1].focus();
+        } else if (e.key === 'ArrowRight' && idx < cwAllInputs.length - 1) {
+          cwAllInputs[idx + 1].focus();
+        } else if (e.key === 'ArrowLeft' && idx > 0) {
+          cwAllInputs[idx - 1].focus();
+        } else if (e.key === 'Enter') {
+          document.getElementById('cw-check-btn').click();
+        }
+      });
+    });
+
+    document.getElementById('cw-check-btn').addEventListener('click', () => {
+      let allCorrect = true;
+      let filledCount = 0;
+
+      cwAllInputs.forEach((input) => {
+        const val = input.value.trim().toUpperCase();
+        const expected = input.dataset.answer;
+        if (val) filledCount++;
+
+        if (val === expected) {
+          input.classList.remove('is-wrong');
+          input.classList.add('is-correct');
+        } else {
+          input.classList.remove('is-correct');
+          if (val) input.classList.add('is-wrong');
+          allCorrect = false;
+        }
+      });
+
+      cwFeedback.classList.remove('hidden');
+      if (allCorrect) {
+        cwFeedback.textContent = 'Всё верно! Во втором столбце сложилось слово ТИНА — с Новым 2027 годом.';
+      } else if (filledCount === 0) {
+        cwFeedback.textContent = 'Сначала впиши буквы в клетки кроссворда.';
+      } else {
+        cwFeedback.textContent = 'Почти готово — проверь выделенные красным клетки ещё раз.';
+      }
+    });
+
+    document.getElementById('cw-clear-btn').addEventListener('click', () => {
+      cwAllInputs.forEach((input) => {
+        input.value = '';
+        input.classList.remove('is-correct', 'is-wrong');
+      });
+      cwFeedback.classList.add('hidden');
+      cwAllInputs[0].focus();
+    });
+
+    /* =========================================================
+       Сейф Арес: письмо в декабрь 2027 (localStorage)
+       ========================================================= */
+    const STORAGE_KEY = 'ares_tina_safe_2027';
+    const capsuleEditor = document.getElementById('capsule-editor');
+    const capsuleSealed = document.getElementById('capsule-sealed');
+    const capsuleText = document.getElementById('capsule-text');
+    const capsuleDate = document.getElementById('capsule-date');
+    const capsulePreview = document.getElementById('capsule-preview');
+    const capsuleToggleBtn = document.getElementById('capsule-toggle-btn');
+
+    function showSealedState(data) {
+      capsuleEditor.classList.add('hidden');
+      capsuleSealed.classList.remove('hidden');
+      capsuleDate.textContent = `Сохранено: ${data.date}`;
+      capsulePreview.textContent = data.text;
+      capsulePreview.classList.add('hidden');
+      capsuleToggleBtn.textContent = 'Открыть сохранённое письмо';
+    }
+
+    const savedLetter = localStorage.getItem(STORAGE_KEY);
+    if (savedLetter) {
+      try {
+        showSealedState(JSON.parse(savedLetter));
+      } catch (err) {
+        localStorage.removeItem(STORAGE_KEY);
+      }
+    }
+
+    document.getElementById('capsule-save-btn').addEventListener('click', () => {
+      const text = capsuleText.value.trim();
+      if (!text) return;
+      const dateStr = new Date().toLocaleDateString('ru-RU', {
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric',
+      });
+      const payload = { text, date: dateStr };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      showSealedState(payload);
+    });
+
+    capsuleToggleBtn.addEventListener('click', () => {
+      const isHidden = capsulePreview.classList.contains('hidden');
+      capsulePreview.classList.toggle('hidden');
+      capsuleToggleBtn.textContent = isHidden
+        ? 'Спрятать письмо'
+        : 'Открыть сохранённое письмо';
+    });
+
+    document.getElementById('capsule-edit-btn').addEventListener('click', () => {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        try {
+          capsuleText.value = JSON.parse(saved).text;
+        } catch (err) {}
+      }
+      capsuleSealed.classList.add('hidden');
+      capsuleEditor.classList.remove('hidden');
+      capsuleText.focus();
+    });
+  </script>
+</body>
+</html>
